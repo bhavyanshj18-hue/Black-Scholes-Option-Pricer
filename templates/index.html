@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>European Option Pricer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
     <main class="container">
@@ -65,6 +66,17 @@
                 <tr><td>Theta</td><td id="theta">–</td><td class="hint">per day</td></tr>
                 <tr><td>Rho</td><td id="rho">–</td><td class="hint">per 1% rate</td></tr>
             </table>
+        </section>
+
+        <!-- CHARTS (hidden until a calculation succeeds) -->
+        <section id="charts" class="card hidden">
+            <h2>Price vs. stock price</h2>
+            <p class="hint-text">The gap between the two lines is the option's time value.</p>
+            <div id="line-chart" class="chart"></div>
+
+            <h2>Heatmap: price vs. stock price and volatility</h2>
+            <p class="hint-text">Each cell is the option price for that stock price and volatility. Everything else stays fixed.</p>
+            <div id="heatmap" class="chart"></div>
         </section>
     </main>
 

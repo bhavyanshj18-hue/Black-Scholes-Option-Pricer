@@ -10,7 +10,7 @@ body {
 }
 
 .container {
-    max-width: 640px;
+    max-width: 800px;
     margin: 40px auto;
     padding: 0 16px;
 }
@@ -115,6 +115,18 @@ td:nth-child(2) {
 
 .hidden {
     display: none;
+}
+
+/* Charts */
+.chart {
+    width: 100%;
+    height: 400px;
+}
+
+.hint-text {
+    color: #616e7c;
+    font-size: 14px;
+    margin-top: -6px;
 }
 
 /* On narrow screens (phones), use one column */
