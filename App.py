@@ -1,5 +1,5 @@
 import math
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from black_scholes import call_price, put_price, greeks
 
 # Create the web app
@@ -13,14 +13,14 @@ def read_inputs():
     """Read S, K, T, r, sigma from the URL and convert them to numbers."""
     values = {}
     for name in PARAMS:
-        raw = request.args.get(name)          # text from the URL, or None if missing
+        raw = request.args.get(name)
         if raw is None or raw.strip() == "":
             raise ValueError(f"Missing parameter: {name}")
         try:
             number = float(raw)
         except ValueError:
             raise ValueError(f"Parameter {name} must be a number, got '{raw}'.")
-        if not math.isfinite(number):         # blocks 'nan' and 'inf'
+        if not math.isfinite(number):
             raise ValueError(f"Parameter {name} must be a finite number.")
         values[name] = number
     return values
@@ -28,9 +28,8 @@ def read_inputs():
 
 @app.route("/")
 def home():
-    """A simple page to confirm the server is running."""
-    return ("Option pricer API is running. Try: "
-            "/api/price?S=100&K=100&T=1&r=0.05&sigma=0.2&type=call")
+    """Serve the web page."""
+    return render_template("index.html")
 
 
 @app.route("/api/price")
@@ -50,7 +49,6 @@ def price():
         option_greeks = greeks(**inputs, option_type=option_type)
 
     except ValueError as e:
-        # Bad input -> send the message back with status 400
         return jsonify({"error": str(e)}), 400
 
     return jsonify({

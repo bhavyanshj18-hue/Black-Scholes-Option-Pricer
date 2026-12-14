@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Option Pricer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>European Option Pricer</h1>
+        <p class="subtitle">Black-Scholes pricing with Greeks</p>
+
+        <!-- INPUT FORM -->
+        <form id="pricer-form" class="card">
+            <div class="field">
+                <label for="S">Stock price (S)</label>
+                <input type="number" id="S" name="S" value="100" step="any" required>
+            </div>
+
+            <div class="field">
+                <label for="K">Strike price (K)</label>
+                <input type="number" id="K" name="K" value="100" step="any" required>
+            </div>
+
+            <div class="field">
+                <label for="T">Time to expiry (years)</label>
+                <input type="number" id="T" name="T" value="1" step="any" required>
+            </div>
+
+            <div class="field">
+                <label for="r">Risk-free rate (%)</label>
+                <input type="number" id="r" name="r" value="5" step="any" required>
+            </div>
+
+            <div class="field">
+                <label for="sigma">Volatility (%)</label>
+                <input type="number" id="sigma" name="sigma" value="20" step="any" required>
+            </div>
+
+            <div class="field">
+                <label for="type">Option type</label>
+                <select id="type" name="type">
+                    <option value="call">Call</option>
+                    <option value="put">Put</option>
+                </select>
+            </div>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        <!-- ERROR MESSAGE (hidden until needed) -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- RESULTS (hidden until a calculation succeeds) -->
+        <section id="results" class="card hidden">
+            <h2><span id="result-type">Call</span> price</h2>
+            <p class="price" id="price">–</p>
+
+            <h3>Greeks</h3>
+            <table>
+                <tr><td>Delta</td><td id="delta">–</td><td class="hint">per $1 move in S</td></tr>
+                <tr><td>Gamma</td><td id="gamma">–</td><td class="hint">change in delta per $1</td></tr>
+                <tr><td>Vega</td><td id="vega">–</td><td class="hint">per 1% volatility</td></tr>
+                <tr><td>Theta</td><td id="theta">–</td><td class="hint">per day</td></tr>
+                <tr><td>Rho</td><td id="rho">–</td><td class="hint">per 1% rate</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
