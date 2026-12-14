@@ -8,7 +8,6 @@ An interactive web app that prices European call and put options using the **Bla
 
 > ⏳ **Please be patient on the first load.** This site runs on Render's free plan, which puts the app to sleep after about 15 minutes without visitors. When you open the link, it can take **about a minute** for the server to wake up. After that, the site responds instantly.
 
-![Screenshot of the option pricer](images/screenshot.png)
 
 ---
 
